@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "Product": {
+      "title": "منتج كهربائي",
+      "description": "بيانات المنتج الكهربائي في المخزن",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "معرف المنتج" },
+        "name": { "type": "string", "description": "اسم المنتج" },
+        "code": { "type": "string", "description": "رمز المنتج" },
+        "brand": { "type": "string", "description": "العلامة التجارية" },
+        "specs": { "type": "string", "description": "المواصفات (الجهد/التيار)" },
+        "quantity": { "type": "number", "description": "الكمية المتوفرة" },
+        "price": { "type": "number", "description": "سعر الوحدة" },
+        "minStock": { "type": "number", "description": "الحد الأدنى للمخزون" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "تاريخ التحديث" }
+      },
+      "required": ["name", "code", "quantity", "price"]
+    },
+    "Invoice": {
+      "title": "فاتورة مبيعات",
+      "description": "بيانات فاتورة المبيعات الصادرة",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "رقم الفاتورة" },
+        "customerName": { "type": "string", "description": "اسم العميل" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "productId": { "type": "string" },
+              "name": { "type": "string" },
+              "quantity": { "type": "number" },
+              "price": { "type": "number" },
+              "total": { "type": "number" }
+            }
+          }
+        },
+        "subtotal": { "type": "number" },
+        "tax": { "type": "number" },
+        "total": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "description": "معرف المستخدم الذي أنشأ الفاتورة" }
+      },
+      "required": ["customerName", "items", "total"]
+    },
+    "User": {
+      "title": "مستخدم النظام",
+      "description": "بيانات مستخدم النظام",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "staff"] }
+      }
+    },
+    "Customer": {
+      "title": "عميل",
+      "description": "بيانات العميل",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "description": "اسم العميل" },
+        "governorate": { "type": "string", "description": "المحافظة" },
+        "region": { "type": "string", "description": "المنطقة" },
+        "activityType": { "type": "string", "description": "نوع النشاط" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "governorate", "region", "activityType"]
+    }
+  },
+  "firestore": {
+    "/products": { "schema": "Product", "description": "مجموعة المنتجات" },
+    "/invoices": { "schema": "Invoice", "description": "مجموعة الفواتير" },
+    "/users": { "schema": "User", "description": "مجموعة المستخدمين" },
+    "/customers": { "schema": "Customer", "description": "مجموعة العملاء" }
+  }
+}
